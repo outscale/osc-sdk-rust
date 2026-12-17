@@ -19,14 +19,16 @@ jobs:
       - name: Reuse specification test
         run: make reuse-test
   examples-test:
-    runs-on: [authenticated, Linux]
+    runs-on:
+      group: sdk
+      labels: [authenticated, linux]
     steps:
       - name: 🔒🧹 Setup Vault & Frieza
         id: secrets
         uses: outscale/.github/vault-frieza-clean@eb7bd1e0360703d0ad355bce46029ae8d49bac04
         with:
           vault_role: outscale-osc-sdk-rust
-          osc_account: oak
+          osc_account: loquat
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
